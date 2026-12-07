@@ -503,3 +503,9 @@
 /ip firewall address-list add list=pubg-servers address=210.180.74.0/23 comment=PUBG-Tencent
 /ip firewall address-list add list=pubg-servers address=211.56.92.0/22 comment=PUBG-Tencent
 /ip firewall address-list add list=pubg-servers address=211.152.148.0/23 comment=PUBG-Tencent
+
+
+/ip firewall mangle
+add chain=prerouting in-interface=bridge1 dst-address-list=pubg-servers protocol=udp dst-port=!53,123,443 connection-mark=no-mark action=mark-connection new-connection-mark=pubg-conn passthrough=yes comment="PUBG game UDP"
+add chain=prerouting in-interface=bridge1 dst-address-list=pubg-servers protocol=tcp dst-port=!80,443 connection-mark=no-mark action=mark-connection new-connection-mark=pubg-conn passthrough=yes comment="PUBG lobby TCP"
+add chain=prerouting in-interface=bridge1 connection-mark=pubg-conn action=mark-routing new-routing-mark=to-wan2 passthrough=no comment="PUBG route via WAN2
